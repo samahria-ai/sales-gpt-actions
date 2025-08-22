@@ -1,0 +1,39 @@
+openapi: 3.0.0
+info:
+  title: Analyze Call Transcript
+  version: 1.0.0
+paths:
+  /analyze-call:
+    post:
+      operationId: analyzeCallTranscript
+      summary: Analyze a sales call transcript for missed discovery, objections, and closing issues
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                transcript:
+                  type: string
+                callType:
+                  type: string
+                  enum: [discovery, demo, follow-up, close]
+      responses:
+        '200':
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  missedOpportunities:
+                    type: array
+                    items: { type: string }
+                  objectionHandling:
+                    type: string
+                  closingEffectiveness:
+                    type: string
+                  improvementSuggestions:
+                    type: array
+                    items: { type: string }
